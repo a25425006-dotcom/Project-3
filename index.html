@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Selamat Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20vh;
+      font-size: 3em;
+      text-shadow: 0 0 10px white;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .cake {
+      font-size: 4em;
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .flame {
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      background: orange;
+      border-radius: 50% 50% 50% 50%;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.5s infinite alternate ease-in-out;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-5deg); }
+      100% { transform: translateX(-50%) rotate(5deg); }
+    }
+    .candle {
+      position: absolute;
+      width: 4px;
+      height: 15px;
+      background: white;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .candle-group {
+      position: absolute;
+      bottom: 105px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+    .candle-group div {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selamat Ulang Tahun <br> 🎉</h1>
+  <div class="candle-group">
+    <div><div class="candle"></div><div class="flame"></div></div>
+    <div><div class="candle"></div><div class="flame"></div></div>
+    <div><div class="candle"></div><div class="flame"></div></div>
+  </div>
+  <div class="cake">🎂</div>
+  <script>
+    // Confetti generator
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+      confetti.style.opacity = Math.random();
+      document.body.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
